@@ -1,0 +1,60 @@
+﻿using System;
+
+Person[] arr = new Person[2];
+for (int i = 0; i <= 1; i++)
+{
+    Console.WriteLine("Введите фамилию");
+    string A = Console.ReadLine();
+    Console.WriteLine("Введите инициалы");
+    string B = Console.ReadLine();
+    Console.WriteLine("Введите должность");
+    string C = Console.ReadLine();
+    Console.WriteLine("Введите год поступления на работу");
+    int D = Convert.ToInt32(Console.ReadLine());
+    Console.WriteLine("Введите зарплату");
+    int E = Convert.ToInt32(Console.ReadLine());
+    arr[i] = new Person(A, B, C, D, E);
+}
+one(arr);
+two(arr);
+
+void one(Person[] a)
+{
+    Console.WriteLine("Введите минимальную зарплату-1");
+    int N = Convert.ToInt32(Console.ReadLine());
+    foreach (Person i in a)
+    {
+        if (i.pay > N)
+        {
+            Console.WriteLine(i.name + i.ini);
+        }
+    }
+}
+void two(Person[] a)
+{
+    Console.WriteLine("Введите должность");
+    string N1 = Console.ReadLine();
+    foreach (Person i in a)
+    {
+        if (i.job == N1)
+        {
+            Console.WriteLine(i.name + i.ini);
+        }
+    }
+}
+class Person
+{
+    public string name;
+    public string ini;
+    public string job;
+    public int year;
+    public int pay;
+    public Person(string n, string iniz, string jo, int yea, int pa)
+    {
+        name = n;
+        ini = iniz;
+        job = jo;
+        year = yea;
+        pay = pa;
+    }
+}
